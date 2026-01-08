@@ -229,6 +229,7 @@ main() {
     ./tests/msc4140
     ./tests/msc4155
     ./tests/msc4306
+    ./tests/msc4354
   )
 
   # Export the list of test packages as a space-separated environment variable, so other

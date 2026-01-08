@@ -383,6 +383,15 @@ class SlidingSyncBody(RequestBodyModel):
             enabled: StrictBool | None = False
             limit: StrictInt = 100
 
+        class StickyEventsExtension(RequestBodyModel):
+            """The Sticky Events extension (MSC4354)
+
+            Attributes:
+                enabled
+            """
+
+            enabled: StrictBool | None = False
+
         to_device: ToDeviceExtension | None = None
         e2ee: E2eeExtension | None = None
         account_data: AccountDataExtension | None = None
@@ -390,6 +399,9 @@ class SlidingSyncBody(RequestBodyModel):
         typing: TypingExtension | None = None
         thread_subscriptions: ThreadSubscriptionsExtension | None = Field(
             None, alias="io.element.msc4308.thread_subscriptions"
+        )
+        sticky_events: StickyEventsExtension | None = Field(
+            None, alias="org.matrix.msc4354.sticky_events"
         )
 
     conn_id: StrictStr | None = None
